@@ -63,6 +63,11 @@ def tara():
                      f"Ihtimal: %{ihtimal}\n"
                      f"Sut: {st['sut']} | Isabetli: {st['isabet']} | Korner: {st['korner']}")
     return f"{len(maclar)} canli mac, {len(adaylar)} aday tarandi"
-
+@app.route("/kontrol")
+def kontrol():
+    r = requests.get("https://v3.football.api-sports.io/status",
+                     headers={"x-apisports-key": API_KEY}, timeout=15)
+    return r.text
+    
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 10000)))
