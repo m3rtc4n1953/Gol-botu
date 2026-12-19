@@ -39,6 +39,13 @@ def test():
 
 @app.route("/tara")
 def tara():
+      from datetime import datetime, timezone, timedelta
+    saat = (datetime.now(timezone.utc) + timedelta(hours=3)).hour
+    if saat < 12:
+        return "gece modu, tarama yok"
+    
+    
+    
     maclar = api("/fixtures", {"live": "all"})
     adaylar = []
     for m in maclar:
